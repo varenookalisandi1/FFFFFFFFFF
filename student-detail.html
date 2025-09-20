@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta  name="viewport"content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover"/>
+    <title>Detail Siswa - Tunas Gurindam Corps</title>
+
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        min-height: 100vh;
+        color: #333;
+        padding: 10px;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+
+
+      .container {
+        max-width: 100%;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 95%;
+        box-sizing: border-box;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+        z-index: 2;
+      }
+
+      .container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #4f46e5, #7c3aed, #22c55e);
+        border-radius: 20px 20px 0 0;
+      }
+
+      .header {
+        margin-bottom: 30px;
+        text-align: center;
+        position: relative;
+      }
+
+      .header::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, #4f46e5, #7c3aed, #22c55e);
+        border-radius: 1px;
+      }
+
+      .header h1 {
+        color: #4f46e5;
+        font-size: 2rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+        line-height: 1.2;
+        position: relative;
+      }
+
+      .header-clock {
+        margin-top: 8px;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 8px;
+        border: 1px solid rgba(79, 70, 229, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-clock .clock-title {
+        font-size: 0.7rem;
+        color: #6b7280;
+        font-weight: 500;
+      }
+
+      .header-clock .clock-date {
+        font-size: 0.9rem;
+        color: #4f46e5;
+        font-weight: 600;
+      }
+
+      .header-clock .clock-time {
+        font-size: 1rem;
+        color: #1f2937;
+        font-weight: 700;
+        font-family: 'Courier New', monospace;
+      }
+
+      .header h1::before {
+        content: '🎓';
+        position: absolute;
+        left: -40px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.5rem;
+        opacity: 0.7;
+      }
+
+      .header h1::after {
+        content: '🎓';
+        position: absolute;
+        right: -40px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.5rem;
+        opacity: 0.7;
+      }
+
+      .header p {
+        color: #6b7280;
+        font-size: 1rem;
+        font-weight: 500;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      .student-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        margin-bottom: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+      }
+
+      .student-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #4f46e5, #7c3aed, #22c55e);
+        border-radius: 15px 15px 0 0;
+      }
+
+      .student-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #4f46e5;
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+        margin: 0 auto 20px;
+        display: block;
+        position: relative;
+      }
+
+      .student-name {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #4f46e5;
+        margin-bottom: 10px;
+        text-align: center;
+        line-height: 1.3;
+      }
+
+      .student-status {
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 12px 25px;
+        border-radius: 25px;
+        display: inline-block;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .status-passed {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: #ffffff;
+        box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+      }
+
+      .status-failed {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+      }
+
+      .student-info {
+        text-align: left;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .info-section {
+        margin-bottom: 20px;
+        padding: 20px;
+        background: rgba(79, 70, 229, 0.08);
+        border-radius: 12px;
+        border: 1px solid rgba(79, 70, 229, 0.2);
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.1);
+        position: relative;
+      }
+
+      .info-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(180deg, #4f46e5, #7c3aed);
+        border-radius: 0 2px 2px 0;
+      }
+
+      .info-section h3 {
+        color: #4f46e5;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .info-section h3::before {
+        content: '📋';
+        font-size: 1rem;
+      }
+
+      .info-section p {
+        color: #374151;
+        line-height: 1.6;
+        font-size: 1rem;
+        font-weight: 500;
+        margin: 0;
+      }
+
+      .info-section p strong {
+        color: #4f46e5;
+        font-weight: 600;
+      }
+
+      .congratulations {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        border: 2px solid #f59e0b;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .congratulations h3 {
+        color: #92400e;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+
+      .congratulations p {
+        color: #78350f;
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      .motivation {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        border: 2px solid #ef4444;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .motivation h3 {
+        color: #dc2626;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+
+      .motivation p {
+        color: #b91c1c;
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      .motivation-tips {
+        margin-top: 20px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        border-left: 4px solid #f59e0b;
+      }
+
+      .motivation-tips h4 {
+        color: #92400e;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .motivation-tips ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .motivation-tips li {
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(146, 64, 14, 0.1);
+        color: #92400e;
+        line-height: 1.5;
+      }
+
+      .motivation-tips li:last-child {
+        border-bottom: none;
+      }
+
+      .motivation-tips li strong {
+        color: #dc2626;
+      }
+
+      .encouragement-quote {
+        margin-top: 25px;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+        border-radius: 12px;
+        border: 2px solid rgba(245, 158, 11, 0.2);
+        text-align: center;
+      }
+
+      .encouragement-quote blockquote {
+        font-style: italic;
+        font-size: 1.1rem;
+        color: #92400e;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      .encouragement-quote cite {
+        display: block;
+        margin-top: 15px;
+        font-size: 0.9rem;
+        color: #a16207;
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      .next-steps {
+        margin-top: 25px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        border-left: 4px solid #3b82f6;
+      }
+
+      .next-steps h4 {
+        color: #1e40af;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .next-steps ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .next-steps li {
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(30, 64, 175, 0.1);
+        color: #1e40af;
+        line-height: 1.5;
+        position: relative;
+        padding-left: 25px;
+      }
+
+      .next-steps li:last-child {
+        border-bottom: none;
+      }
+
+      .next-steps li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #22c55e;
+        font-weight: bold;
+      }
+
+      .contact-info {
+        margin-top: 25px;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05));
+        border-radius: 12px;
+        border: 2px solid rgba(59, 130, 246, 0.2);
+        text-align: center;
+      }
+
+      .contact-info h4 {
+        color: #1e40af;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+      }
+
+      .contact-info p {
+        color: #1e40af;
+        margin: 8px 0;
+        line-height: 1.5;
+      }
+
+      .contact-info strong {
+        color: #dc2626;
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #ffffff;
+        border: none;
+        padding: 14px 20px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        min-height: 48px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+      }
+
+      .nav-btn:active {
+        transform: scale(0.98);
+        box-shadow: 0 2px 10px rgba(79, 70, 229, 0.4);
+      }
+
+      .nav-btn.secondary {
+        background: linear-gradient(135deg, #6b7280, #4b5563);
+      }
+
+      .error-message {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        border: 2px solid #ef4444;
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+        color: #dc2626;
+      }
+
+      .error-message h2 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+      }
+
+      .error-message p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+      }
+
+      /* Enhanced Biodata Comprehensive Styles */
+      .biodata-comprehensive {
+        margin-top: 25px;
+        position: relative;
+      }
+
+      .biodata-comprehensive::before {
+        content: '';
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(90deg, #22c55e, #16a34a, #fbbf24);
+        border-radius: 2px;
+      }
+
+      .biodata-header {
+        text-align: center;
+        margin-bottom: 25px;
+        padding: 20px 15px;
+        background: rgba(34, 197, 94, 0.1);
+        border-radius: 15px;
+        border: 1px solid rgba(34, 197, 94, 0.2);
+        box-shadow: 0 4px 15px rgba(34, 197, 94, 0.1);
+        position: relative;
+      }
+
+      .biodata-header::before {
+        content: '🎉';
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        opacity: 0.6;
+      }
+
+      .biodata-header h3 {
+        color: #065f46;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .biodata-header p {
+        color: #047857;
+        font-size: 1rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .biodata-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .biodata-item {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+
+      .biodata-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #22c55e, #16a34a);
+      }
+
+      .biodata-label {
+        font-size: 0.9rem;
+        color: #4b5563;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .biodata-label::after {
+        content: '';
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 25px;
+        height: 2px;
+        background: linear-gradient(90deg, #22c55e, #16a34a);
+        border-radius: 1px;
+      }
+
+      .biodata-value {
+        font-size: 1.2rem;
+        color: #1f2937;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-top: 5px;
+      }
+
+      .biodata-value[style*="color: #22c55e"] {
+        color: #22c55e;
+        font-size: 1.3rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .welcome-message {
+        margin-top: 25px;
+        padding: 20px 15px;
+        background: rgba(251, 191, 36, 0.1);
+        border-radius: 15px;
+        border: 1px solid rgba(251, 191, 36, 0.2);
+        box-shadow: 0 4px 15px rgba(251, 191, 36, 0.1);
+        text-align: center;
+        position: relative;
+      }
+
+      .welcome-message::before {
+        content: '🌟';
+        position: absolute;
+        top: 10px;
+        left: 15px;
+        font-size: 1.2rem;
+        opacity: 0.7;
+      }
+
+      .welcome-message::after {
+        content: '🎊';
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.2rem;
+        opacity: 0.7;
+      }
+
+      .welcome-message h4 {
+        color: #78350f;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
+      }
+
+      .welcome-message p {
+        color: #374151;
+        line-height: 1.6;
+        font-size: 1rem;
+        margin: 0;
+        font-weight: 500;
+        position: relative;
+        z-index: 1;
+      }
+
+
+      /* Tablet and larger screens */
+      @media (min-width: 768px) {
+        .container {
+          max-width: 600px;
+          padding: 30px;
+        }
+
+        .header h1 {
+          font-size: 2.2rem;
+        }
+
+        .student-card {
+          padding: 30px;
+        }
+
+        .student-photo {
+          width: 140px;
+          height: 140px;
+        }
+
+        .student-name {
+          font-size: 2rem;
+        }
+
+        .info-section {
+          padding: 25px;
+        }
+
+        .biodata-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+
+        .biodata-item {
+          padding: 25px;
+        }
+
+        .biodata-value {
+          font-size: 1.3rem;
+        }
+      }
+
+      /* Large screens */
+      @media (min-width: 1024px) {
+        .container {
+          max-width: 700px;
+        }
+
+        .biodata-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      /* Music Control Styles */
+      #music-control {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        z-index: 1000;
+      }
+
+      #music-btn {
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid #4f46e5;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: #4f46e5;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      #music-btn:active {
+        transform: scale(0.95);
+      }
+
+      #music-btn.playing {
+        background: #22c55e;
+        color: #ffffff;
+        border-color: #16a34a;
+      }
+
+      #music-btn.muted {
+        background: #ef4444;
+        color: #ffffff;
+        border-color: #dc2626;
+      }
+
+      /* Mobile responsive for music control */
+      @media (max-width: 480px) {
+        #music-control {
+          top: 10px;
+          right: 10px;
+        }
+
+        #music-btn {
+          width: 40px;
+          height: 40px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Music -->
+    <audio id="bg-music" autoplay loop preload="auto" style="display: none;">
+      <source src="Awarding Background Music for Nomination Show and Ceremony Opening.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+
+
+    <div class="container">
+      <div class="header">
+        <h1>🎉 Detail Siswa</h1>
+        <p>Tunas Gurindam Corps - Informasi Lengkap Peserta</p>
+        <div style="font-size: 0.9rem; color: #6b7280; margin-top: 5px">
+          <span style="color: #22c55e"
+            >🎵 Musik latar otomatis dimainkan untuk momen spesial ini</span
+          >
+        </div>
+        <div class="header-clock">
+          <span class="clock-title">🕐 Waktu Saat Ini</span>
+          <span class="clock-date" id="student-current-date"></span>
+          <span class="clock-time" id="student-current-time"></span>
+        </div>
+      </div>
+
+      <div id="content">
+        <!-- Content will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <script>
+      // Clock functionality for student detail page
+      let studentClockInterval = null;
+
+      // Update student clock display
+      function updateStudentClock() {
+        const now = new Date();
+
+        // Format date in Indonesian
+        const dateOptions = {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          timeZone: 'Asia/Jakarta'
+        };
+        const dateStr = now.toLocaleDateString('id-ID', dateOptions);
+
+        // Format time
+        const timeOptions = {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+          timeZone: 'Asia/Jakarta'
+        };
+        const timeStr = now.toLocaleTimeString('id-ID', timeOptions);
+
+        // Update display
+        document.getElementById('student-current-date').textContent = dateStr;
+        document.getElementById('student-current-time').textContent = timeStr;
+      }
+
+      // Start student clock
+      function startStudentClock() {
+        updateStudentClock(); // Update immediately
+        studentClockInterval = setInterval(updateStudentClock, 1000); // Update every second
+      }
+
+      // Student data
+      let students = {};
+
+      // Initialize
+      document.addEventListener('DOMContentLoaded', () => {
+        loadStudentsFromStorage();
+        startStudentClock();
+        startBackgroundMusic();
+      });
+
+      // Start background music
+      function startBackgroundMusic() {
+        const bgMusic = document.getElementById('bg-music');
+        if (bgMusic) {
+          // Force autoplay with multiple attempts
+          const playPromise = bgMusic.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              console.log('Background music started successfully');
+            }).catch((error) => {
+              console.log('Autoplay blocked, trying alternative methods');
+              // Try to play on user interaction
+              document.addEventListener('click', function playOnClick() {
+                bgMusic.play();
+                document.removeEventListener('click', playOnClick);
+              }, { once: true });
+            });
+          }
+        }
+      }
+
+
+      // Legacy localStorage functions (fallback)
+      function saveStudentsToStorage() {
+        localStorage.setItem("tunasGurindamStudents", JSON.stringify(students));
+      }
+
+      function loadStudentsFromStorage() {
+        const saved = localStorage.getItem("tunasGurindamStudents");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          Object.keys(students).forEach((key) => delete students[key]);
+          Object.assign(students, parsed);
+        } else {
+          students = {
+           TGC00001: { nama: "ASSYIFA ZEVANA ARWINI", status: "LULUS" },
+            TGC00002: { nama: "NIKEN AYU", status: "LULUS" },
+            TGC00003: { nama: "M. HAMIZAN IHSAN FADILLAH", status: "LULUS" },
+            TGC00004: { nama: "FATIHAH ZHAFIRAH FALLAH", status: "LULUS" },
+            TGC00005: { nama: "KEYLA AISYAH HENDRA", status: "LULUS" },
+            TGC00006: { nama: "DAVIN CANVARO SIMBOLON", status: "LULUS" },
+            TGC00007: { nama: "SETIAWAN ADE SAPUTRA", status: "TIDAK LULUS" },
+            TGC00008: { nama: "SALWA RAHMATUN NAZILA", status: "LULUS" },
+            TGC00009: { nama: "KEVIN AL FINO", status: "LULUS" },
+            TGC00010: { nama: "AZARINE EDGINA WISONO", status: "LULUS" },
+            TGC00011: { nama: "RAHSYAIDINA PANJAITAN", status: "LULUS" },
+            TGC00012: { nama: "SHAFIRA AZZAHRA PUTRI", status: "LULUS" },
+            TGC00013: { nama: "SITI RAEESA RAMAPUTRI", status: "LULUS" },
+            TGC00014: { nama: "SHEANANDRAKARELLINA", status: "LULUS" },
+            TGC00015: { nama: "MUTIARA ANGGARAINI PUTRI", status: "LULUS" },
+            TGC00016: { nama: "MUHAMMAD RADIKA A.F", status: "LULUS" },
+            TGC00017: { nama: "LUTHFI ARFA PRATAMA", status: "LULUS" },
+            TGC00018: { nama: "PINKY AYU WULANDARI", status: "LULUS" },
+            TGC00019: { nama: "FAZIRA NAYRA RAMADANI", status: "LULUS" },
+            TGC00020: { nama: "INDAH PERMATA DEWI", status: "TIDAK LULUS" },
+            TGC00021: { nama: "M.SYAFIQ AKBHAR", status: "LULUS" },
+            TGC00022: { nama: "TRI ALTA OKTO SYAHPUTRA", status: "LULUS" },
+            TGC00023: { nama: "M.ANAIKIN SHAH DANISY", status: "TIDAK LULUS" },
+            TGC00024: { nama: "MARSHANDY WINATA", status: "TIDAK LULUS" },
+            TGC00025: { nama: "SEKAR WIDIYA", status: "TIDAK LULUS" },
+            TGC00026: { nama: "HAFSAH ZAIMAH HUSNAH", status: "LULUS" },
+            TGC00027: { nama: "KAZURA ROFINI", status: "LULUS" },
+            TGC00028: { nama: "KINDY RAZASSENTUSY ENDEE", status: "LULUS" },
+            TGC00029: { nama: "NHELIA RAHMADINA", status: "TIDAK LULUS" },
+            TGC00030: { nama: "DEA ANANDITA", status: "LULUS" },
+            TGC00031: { nama: "IRELAND AQILLA ALVAROZIQQY", status: "TIDAK LULUS" },
+            TGC00032: { nama: "YHARA PRIAYU ANDITA", status: "TIDAK LULUS" },
+            TGC00033: { nama: "FAIZ SYAHZIQRO KUNAWI", status: "LULUS" },
+            TGC00034: { nama: "RADISTY PUTRI ANINDYA", status: "LULUS" },
+            TGC00035: { nama: "ELWIYA HARUM MURAWICA", status: "LULUS" },
+            TGC00036: { nama: "KEENAR AQILASYA QUINARA", status: "TIDAK LULUS" },
+            TGC00037: { nama: "PUTRI NIZA HAYATI", status: "LULUS" },
+            TGC00038: { nama: "KHAIRUNNISA SALSABILA", status: "LULUS" },
+            TGC00039: { nama: "VANILLA SASHA ALVIOLETA", status: "TIDAK LULUS" },
+            TGC00040: { nama: "MUHAMMAD AGIEL ALENDA", status: "LULUS" },
+            TGC00041: { nama: "JASMINE ADZKHIA PUTRI", status: "LULUS" },
+            TGC00042: { nama: "AQILA SYARASIFA SATIA", status: "LULUS" },
+            TGC00043: { nama: "MAGHFIRA ZULIA BILQIS", status: "LULUS" },
+            TGC00044: { nama: "KAZIRA ROFINA", status: "LULUS" },
+            TGC00045: { nama: "RAHMAN HAMZAH HARAHAP", status: "LULUS" },
+            TGC00046: { nama: "FIDORA HARIANI LAIA", status: "TIDAK LULUS" },
+            TGC00047: { nama: "FRANSISKA AMANDA GISELLE SIM", status: "TIDAK LULUS" },
+            TGC00048: { nama: "ADE NAFISAH RISKIA WIJAYANTI", status: "LULUS" },
+            TGC00049: { nama: "YOWELLANANDA", status: "LULUS" },
+            TGC00050: { nama: "RANGGA WICAKSANA", status: "LULUS" },
+            TGC00051: { nama: "THARIQ DZAKI AKRAM", status: "LULUS" },
+            TGC00052: { nama: "AULIA KHAIRUNNISA", status: "TIDAK LULUS" },
+            TGC00053: { nama: "FIKRI RAHMAT HAKIM", status: "LULUS" },
+            TGC00054: { nama: "FARADISYA KANZA RIZQINA", status: "LULUS" },
+            TGC00055: { nama: "NOVELITA", status: "LULUS" },
+            TGC00056: { nama: "NAQURA TEJA CANTIDHARMA", status: "LULUS" },
+            TGC00057: { nama: "NUR ADILLAH", status: "LULUS" },
+            TGC00058: { nama: "GIVI LAUDYA QONITAH", status: "LULUS" },
+            TGC00059: { nama: "RAISSA ALYA SAFIQHA", status: "LULUS" },
+            TGC00060: { nama: "WIYOLA EVELLIN UTAMI", status: "TIDAK LULUS" },
+            TGC00061: { nama: "YUZAL ZAHRA SALSA BILA", status: "LULUS" },
+            TGC00062: { nama: "GHARISSA ALMIRA ARIFIN", status: "LULUS" },
+            TGC00063: { nama: "NURYANABELLA", status: "TIDAK LULUS" },
+            TGC00064: { nama: "NAUFAL FAKHRUL ALFARISI", status: "LULUS" },
+            TGC00065: { nama: "AISYAH HUMAIRAH", status: "LULUS" },
+            TGC00066: { nama: "RAHIM HAMZAH HARAHAP", status: "LULUS" },
+            TGC00067: { nama: "ALIFA CAHAYA NIKITA", status: "LULUS" },
+            TGC00068: { nama: "DHIKA ADITYAH", status: "LULUS" },
+            TGC00069: { nama: "SYARIFAH ADYA SHAVA", status: "LULUS" },
+            TGC00070: { nama: "NAYLA AZZAHRA LYOVA", status: "LULUS" },
+            TGC00071: { nama: "NADIA ALFIAH DIANTORO", status: "LULUS" },
+            TGC00072: { nama: "IBRAHIM AL FHARIZIE", status: "LULUS" },
+            TGC00073: { nama: "QUEENI GLADYS RIAUFANI", status: "LULUS" },
+            TGC00074: { nama: "AFIQA RAMADHANI", status: "LULUS" },
+            TGC00075: { nama: "JAUZAA", status: "LULUS" },
+            TGC00076: { nama: "RADHITYA JAVAS ANGGARA", status: "LULUS" },
+            TGC00077: { nama: "WAN GUSTI FITRA ARB'INNURRIZ", status: "LULUS" },
+            TGC00078: { nama: "M. RIZKY BINTAN ZULIA PUTRA", status: "LULUS" },
+            TGC00079: { nama: "DHIWA SYABIL ARSAKHA", status: "LULUS" },
+            TGC00080: { nama: "CRISTIAN GUNAWAN IVONKOV", status: "LULUS" },
+            TGC00081: { nama: "RAINNESHA", status: "LULUS" },
+            TGC00082: { nama: "MUHAMMAD JUNESA ILHAM", status: "LULUS" },
+            TGC00083: { nama: "AQILA MUTIARA KENCANA", status: "LULUS" },
+            TGC00084: { nama: "FANESYA WATIARINI", status: "LULUS" },
+            TGC00085: { nama: "DAFFA FARUREZI", status: "TIDAK LULUS" },
+            TGC00086: { nama: "NUR ALISA", status: "LULUS" },
+            TGC00087: { nama: "RAYLA NABILA ALIANY", status: "TIDAK LULUS" },
+            TGC00088: { nama: "ADIKA GUNAWAN", status: "LULUS" },
+            TGC00089: { nama: "AZAHIRA JAUVA FANO", status: "LULUS" },
+            TGC00090: { nama: "ANDIKA PRASTIA EKA", status: "LULUS" },
+            TGC00091: { nama: "TIFANIA TAMA", status: "TIDAK LULUS" },
+            TGC00092: { nama: "FANI DWI OKTA VINDA", status: "LULUS" },
+            TGC00093: { nama: "MERRY CRYSMES", status: "LULUS" },
+            TGC00094: { nama: "FRISTI HELLDY OKTAVIYANI", status: "TIDAK LULUS" },
+            TGC00095: { nama: "NURFADILLAH PRATIWI", status: "TIDAK LULUS" },
+            TGC00096: { nama: "SHALSABILLA", status: "LULUS" },
+            TGC00097: { nama: "NAILA PUTRI DWIMA", status: "LULUS" },
+            TGC00098: { nama: "ABDUL HADI", status: "LULUS" },
+            TGC00099: { nama: "AZUMI RAMADHANI", status: "LULUS" },
+            TGC00100: { nama: "KEYZA KARELLINA", status: "LULUS" },
+            TGC00101: { nama: "HAYRA FATIKA SARI", status: "LULUS" },
+            TGC00102: { nama: "MUHAMAD JAMIL SAMPURNO", status: "LULUS" },
+            TGC00103: { nama: "DINDA ARDILA", status: "LULUS" },
+            TGC00104: { nama: "SHIVA RUBY AISYAH YANUWIARSO", status: "LULUS" },
+            TGC00105: { nama: "RATU AZILLA RASYAD", status: "LULUS" },
+            TGC00106: { nama: "MECCA CHAIRUNISA AURITA", status: "LULUS" },
+            TGC00107: { nama: "RIZKI EMERALD AZZURRI", status: "LULUS" },
+            TGC00108: { nama: "ADELLIA WATI SENGKO", status: "LULUS" },
+            TGC00109: { nama: "NAYSHILA AULIA PUTRI", status: "LULUS" },
+            TGC00110: { nama: "GRACIA NADINE JOVANA SAGALA", status: "LULUS" },
+            TGC00111: { nama: "MUHAMAD ALDIAN", status: "LULUS" },
+            TGC00112: { nama: "DAFFA ARRIDHO", status: "LULUS" },
+            TGC00113: { nama: "NAURA SYABIYA HEVIZA", status: "LULUS" },
+            TGC00114: { nama: "KEYSYA PUTRI AULIA", status: "LULUS" },
+            TGC00115: { nama: "ZIANDRA NUGRAH PRATAMA", status: "LULUS" },
+            TGC00116: { nama: "RATU BALQIS PUTE", status: "LULUS" },
+            TGC00117: { nama: "ENJILITA ALIFA RAMADHANI", status: "LULUS" },
+            TGC00118: { nama: "REVANDA PUTRA DWI ANDERA", status: "LULUS" },
+            TGC00119: { nama: "FITO MUHAMAD SIDEK", status: "LULUS" },
+            TGC00120: { nama: "BENING CAHYA LIANY SIREGAR", status: "LULUS" },
+            TGC00121: { nama: "M.NAUFAL PANDU WINATA", status: "LULUS" },
+            TGC00122: { nama: "LARASATI BAHRIA", status: "LULUS" },
+            TGC00123: { nama: "AUDREY BATRISYA QAIREEN", status: "LULUS" },
+            TGC00124: { nama: "FERDIAN KHALIK", status: "LULUS" },
+            TGC00125: { nama: "AZURA AZIAN", status: "LULUS" },
+            TGC00126: { nama: "ORLIN ADILAH RAHIL", status: "LULUS" },
+            TGC00127: { nama: "SHAFA ARTIQAH SARI", status: "LULUS" },
+            TGC00128: { nama: "JEAN MARYAMAURYLOV LUCIANO", status: "LULUS" },
+            TGC00129: { nama: "AIRA ANASTASYA PUTRI", status: "LULUS" },
+            TGC00130: { nama: "RAYYA DWI SYAFITRI", status: "LULUS" },
+            TGC00131: { nama: "CANTIKA NUR AQILLAH", status: "LULUS" },
+            TGC00132: { nama: "MUHAMMAD NAUFAL", status: "LULUS" },
+            TGC00133: { nama: "JONATHAN FEBRIAND SIRAIT", status: "LULUS" },
+            TGC00134: { nama: "TIRZHA SANDIORIVA", status: "LULUS" },
+            TGC00135: { nama: "MAESYA DWI SYAHRINI", status: "LULUS" },
+            TGC00136: { nama: "ZAIDAN FURQON AL FIKRI", status: "LULUS" },
+            TGC00137: { nama: "M.DIAS ANUGRAH", status: "LULUS" },
+            TGC00138: { nama: "VARENO OKA LISANDI", status: "LULUS" },
+            TGC00139: { nama: "IMELDA SAFITRI", status: "LULUS" },
+            TGC00140: { nama: "JIBRIL JOSYAN KABIR", status: "LULUS" },
+            TGC00141: { nama: "HAFIDH AHMAD", status: "LULUS" },
+            TGC00142: { nama: "RHATU NAZYWA AIRA", status: "LULUS" },
+            TGC00143: { nama: "CHERIAVANI RIZKIKA SYAHPUTRI", status: "LULUS" },
+            TGC00144: { nama: "FEBY ANGGRAINI PUTRI S.", status: "LULUS" },
+            TGC00145: { nama: "PRAYOGA HASYIM", status: "LULUS" },
+            TGC00146: { nama: "BRAGER BANDERAS", status: "LULUS" },
+            TGC00147: { nama: "MAULIDA FEBRIANI", status: "LULUS" },
+            TGC00148: { nama: "WEA AZKA", status: "LULUS" },
+            TGC00149: { nama: "RAHEES IRWAN FEBRIANTO NENGGOLAN", status: "LULUS" },
+            TGC00150: { nama: "E. SINGLIN", status: "LULUS" },
+            TGC00151: { nama: "PATRICIA AGUSTIANI", status: "LULUS" },
+            TGC00152: { nama: "RAMA ARTHA PRADANA", status: "LULUS" },
+            TGC00153: { nama: "ALEA MIRABHEL", status: "LULUS" },
+            TGC00154: { nama: "ZAFIKA ADELIA ANUGERAH BINTAN", status: "LULUS" },
+            TGC00155: { nama: "NUR SHAHADA DWIPUTRI ASTUTI & AZLAN", status: "LULUS" },
+            TGC00156: { nama: "META LESTARI HARDIYANTI", status: "LULUS" },
+            TGC00157: { nama: "MOHAMMAD HAFIZH ILHAM", status: "LULUS" },
+            TGC00158: { nama: "RAYSHA WULAN DESMAWATI", status: "LULUS" },
+            TGC00159: { nama: "BANYU VIKRY OKTABRIAN", status: "LULUS" },
+            TGC00160: { nama: "ANANDA PUTRI YURI BINTANI SARAGIH", status: "LULUS" },
+            TGC00161: { nama: "NADIRA CITRA MULYASARI", status: "LULUS" },
+            TGC00162: { nama: "SYAFIRA", status: "LULUS" },
+            TGC00163: { nama: "AIRA ANGGUN FERNANTA", status: "LULUS" },
+            TGC00164: { nama: "NABIL ATHAILLAH MISUDHA", status: "LULUS" },
+            TGC00165: { nama: "SARAH DWI ANNISA", status: "LULUS" },
+            TGC00166: { nama: "KAILA MAILAN SARI", status: "LULUS" },
+            TGC00167: { nama: "FAIZA WIDYA KIRANA ALIM & LENTY NAFETA", status: "LULUS" },
+            TGC00168: { nama: "AISHA AR-RANTISI ARDIE", status: "LULUS" },
+            TGC00169: { nama: "HAFIQAH ANISSA KINANTI PUTRI", status: "LULUS" },
+            TGC00170: { nama: "EMILY", status: "LULUS" },
+            TGC00171: { nama: "APRILIA EKA MULYA", status: "LULUS" },
+            TGC00172: { nama: "LOLITA", status: "LULUS" },
+            TGC00173: { nama: "ADINDA LARAS", status: "LULUS" },
+            TGC00174: { nama: "M.FEBRI KURNIAWAN", status: "LULUS" },
+            TGC00175: { nama: "TIARA CINTA TIAS", status: "LULUS" },
+            TGC00176: { nama: "TRI SAPUTRA SITOHANG", status: "LULUS" },
+            TGC00177: { nama: "KINANTI KUSUMASTUTI MAHARANI", status: "LULUS" },
+            TGC00178: { nama: "ABDUL ROBBY SAPUTRA", status: "LULUS" },
+            TGC00179: { nama: "NURA SYIEFHA", status: "LULUS" },
+            TGC00180: { nama: "RIFIA RESPIANI", status: "LULUS" },
+            TGC00181: { nama: "PAREL ERIZA APRILDIANSYAH", status: "LULUS" },
+            TGC00182: { nama: "SYAHRANI PUTRI AULIA", status: "LULUS" },
+            TGC00183: { nama: "DANIEL MORENO", status: "LULUS" },
+            TGC00184: { nama: "IQBAL SYAHPUTRA", status: "LULUS" },
+            TGC00185: { nama: "AL FANDI IQSAN", status: "LULUS" },
+            TGC00186: { nama: "DENIES FEBRIANDA", status: "LULUS" },
+            TGC00187: { nama: "ADINDA UGAHARI PUTRI AMIDA", status: "LULUS" },
+            TGC00188: { nama: "NOVIA PUTRI NURHIDAYATI", status: "LULUS" },
+            TGC00189: { nama: "RONI SAPUTRA", status: "LULUS" },
+            TGC00190: { nama: "LA ODE SULAIMAN", status: "LULUS" },
+            TGC00191: { nama: "M.JAUHAR QOLBY", status: "LULUS" },
+            TGC00192: { nama: "MAR'ATU SOLIHATUN", status: "LULUS" },
+            TGC00193: { nama: "AYU WARTIKASARI", status: "LULUS" },
+            TGC00194: { nama: "ALDHILLAN WIYANG PANGESTU", status: "LULUS" },
+            TGC00195: { nama: "ONY YUNAN UKHRAWI", status: "LULUS" },
+            TGC00196: { nama: "ERVIN ARDINA", status: "LULUS" },
+            TGC00197: { nama: "ATIKA PRILLIANA TANIA", status: "LULUS" },
+            TGC00198: { nama: "DZEKO SAFARAZ HARIFAN", status: "LULUS" },
+            TGC00199: { nama: "QUINSHA ALIKA FARAHITA", status: "LULUS" },
+            TGC00200: { nama: "SAFA AYU SAFITRI", status: "LULUS" },
+            TGC00201: { nama: "PENDY SETIAWANSYAH", status: "LULUS" },
+            TGC00202: { nama: "DIGO BRAMALDO TAKBIRANTO", status: "LULUS" },
+            TGC00203: { nama: "ROBY SAHPUTRA", status: "LULUS" },
+            TGC00204: { nama: "OGGY ARLIANSYAH", status: "LULUS" }
+          };
+        }
+      }
+
+      // Get student name from URL parameter
+      function getStudentNameFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get("name");
+      }
+
+      // Find student by name
+      function findStudentByName(name) {
+        for (const key in students) {
+          if (students[key].nama.toLowerCase() === name.toLowerCase()) {
+            return { ...students[key], id: key };
+          }
+        }
+        return null;
+      }
+
+      // Generate student photo URL (placeholder)
+      function getStudentPhoto(name) {
+        // You can replace this with actual photo URLs or a default image
+        return "242104513_266398215333645_4612524844173446882_n.jpg";
+      }
+
+      // Generate detailed biodata for student
+      function generateStudentBiodata(student) {
+        let keterangan, tanggalLabel;
+
+        if (student.status === "LULUS") {
+          keterangan = "Berhasil dalam Seleksi Anggota";
+          tanggalLabel = "Tanggal Kelulusan";
+        } else {
+          keterangan = "Dalam Proses Evaluasi";
+          tanggalLabel = "Tanggal Pengumuman";
+        }
+
+        return {
+          namaLengkap: student.nama,
+          idPeserta: student.id,
+          status: student.status,
+          angkatan: "Tunas Gurindam Corps Akt 7 2025/2026",
+          tanggalKelulusan: "20 September 2025",
+          keterangan: keterangan,
+          tanggalLabel: tanggalLabel
+        };
+      }
+
+      // Display student details
+      function displayStudentDetails(student) {
+        const content = document.getElementById("content");
+
+        const statusClass =
+          student.status === "LULUS" ? "status-passed" : "status-failed";
+        const statusText =
+          student.status === "LULUS" ? "🎉 LULUS" : "💪 TIDAK LULUS";
+
+        // Generate comprehensive biodata for both LULUS and TIDAK LULUS students
+        const biodata = generateStudentBiodata(student);
+
+        // Set appropriate colors and messaging based on status
+        let headerTitle, headerSubtitle, statusColor, welcomeTitle, welcomeMessage, headerBgColor, headerBorderColor;
+
+        if (student.status === "LULUS") {
+          headerTitle = `🎊 Selamat ${student.nama}! Anda Berhasil Lulus!`;
+          headerSubtitle = "Selamat bergabung dengan Tunas Gurindam Corps Angkatan 7 2025/2026";
+          statusColor = "#22c55e";
+          welcomeTitle = "🎊 Selamat Bergabung!";
+          welcomeMessage = "Persiapkan diri Anda untuk petualangan yang luar biasa dan pengalaman yang tak terlupakan bersama kami! Anda telah berhasil melewati proses seleksi dan terpilih sebagai anggota resmi Tunas Gurindam Corps Angkatan 7 2025/2026.";
+          headerBgColor = "rgba(34, 197, 94, 0.15)";
+          headerBorderColor = "rgba(34, 197, 94, 0.3)";
+        } else {
+          headerTitle = `📋 Hasil Seleksi ${student.nama}`;
+          headerSubtitle = "Detail lengkap hasil seleksi Tunas Gurindam Corps Angkatan 7 2025/2026";
+          statusColor = "#ef4444";
+          welcomeTitle = "💪 Tetap Semangat!";
+          welcomeMessage = "Hasil seleksi telah keluar. Teruslah belajar dan berusaha untuk mencapai tujuan Anda. Setiap langkah kecil membawa Anda lebih dekat pada kesuksesan.";
+          headerBgColor = "rgba(239, 68, 68, 0.15)";
+          headerBorderColor = "rgba(239, 68, 68, 0.3)";
+        }
+
+        let additionalContent = `
+        <div class="biodata-comprehensive">
+          <div class="biodata-header" style="background: ${headerBgColor}; border-color: ${headerBorderColor};">
+            <h3 style="color: ${student.status === 'LULUS' ? '#065f46' : '#dc2626'};">${headerTitle}</h3>
+            <p style="color: ${student.status === 'LULUS' ? '#047857' : '#b91c1c'};">${headerSubtitle}</p>
+          </div>
+
+          <div class="biodata-grid">
+            <div class="biodata-item">
+              <div class="biodata-label">👤 Nama Lengkap</div>
+              <div class="biodata-value">${biodata.namaLengkap}</div>
+            </div>
+
+            <div class="biodata-item">
+              <div class="biodata-label">🆔 ID Peserta</div>
+              <div class="biodata-value">${biodata.idPeserta}</div>
+            </div>
+
+            <div class="biodata-item">
+              <div class="biodata-label">📊 Status Kelulusan</div>
+              <div class="biodata-value" style="color: ${statusColor}; font-weight: 800;">${biodata.status}</div>
+            </div>
+
+            <div class="biodata-item">
+              <div class="biodata-label">🎓 Angkatan</div>
+              <div class="biodata-value">${biodata.angkatan}</div>
+            </div>
+
+            <div class="biodata-item">
+              <div class="biodata-label">📅 ${biodata.tanggalLabel}</div>
+              <div class="biodata-value">${biodata.tanggalKelulusan}</div>
+            </div>
+
+            <div class="biodata-item">
+              <div class="biodata-label">📝 Keterangan</div>
+              <div class="biodata-value">${biodata.keterangan}</div>
+            </div>
+          </div>
+
+          <div class="welcome-message">
+            <h4 style="color: ${student.status === 'LULUS' ? '#78350f' : '#dc2626'};">${welcomeTitle}</h4>
+            <p>${welcomeMessage}</p>
+          </div>
+        </div>
+        `;
+
+        content.innerHTML = `
+        <div class="student-card">
+          <img src="${getStudentPhoto(student.nama)}" alt="Foto ${
+          student.nama
+        }" class="student-photo" onerror="this.src='242104513_266398215333645_4612524844173446882_n.jpg'">
+          <h2 class="student-name">${student.nama}</h2>
+          <div class="student-status ${statusClass}">${statusText}</div>
+
+          <div class="student-info">
+            <div class="info-section">
+              <h3>📊 Status Kelulusan</h3>
+              <p><strong>Hasil Seleksi:</strong> ${student.status}</p>
+              <p><strong>Angkatan:</strong> Tunas Gurindam Corps Akt 7 2025/2026</p>
+              <p><strong>ID Peserta:</strong> ${student.id}</p>
+            </div>
+
+            <div class="info-section">
+              <h3>📅 Informasi Penting</h3>
+              <p><strong>Tanggal Pengumuman:</strong> 20 September 2025</p>
+              <p><strong>Waktu:</strong> 17:45 WIB</p>
+              <p><strong>Lokasi:</strong> Sekretariat Tunas Gurindam Corps</p>
+            </div>
+          </div>
+        </div>
+
+        ${additionalContent}
+
+        <div class="nav-buttons">
+          ${student.status === "TIDAK LULUS" ?
+            `<a href="student-tidak-lulus.html?name=${encodeURIComponent(student.nama)}" class="nav-btn">📋 Detail Lengkap</a>
+             <a href="cek-kelulusan.html" class="nav-btn">🔍 Cek Status Lain</a>` :
+            `<a href="cek-kelulusan.html" class="nav-btn">🔍 Cek Status Lain</a>`
+          }
+          <a href="TUNAS GURINDAM.html" class="nav-btn">🏠 Kembali ke Pengumuman</a>
+        </div>
+      `;
+      }
+
+      // Display error message
+      function displayError(message) {
+        const content = document.getElementById("content");
+        content.innerHTML = `
+        <div class="error-message">
+          <h2>❌ Data Tidak Ditemukan</h2>
+          <p>${message}</p>
+          <a href="TUNAS GURINDAM.html" class="nav-btn">🏠 Kembali ke Pengumuman</a>
+        </div>
+      `;
+      }
+
+      // Real-time data synchronization is now handled by Firebase listeners
+      // The setupRealtimeListeners function handles all real-time updates
+
+
+      // Add refresh button to student detail page
+      function addStudentDetailRefreshButton() {
+        const container = document.querySelector(".container");
+        if (container) {
+          const refreshBtn = document.createElement("button");
+          refreshBtn.id = "student-refresh-btn";
+          refreshBtn.innerHTML = "🔄 Refresh Data";
+          refreshBtn.style.cssText = `
+          position: fixed;
+          top: 20px;
+          left: 80px;
+          z-index: 1000;
+          background: rgba(255, 255, 255, 0.9);
+          border: 2px solid #4f46e5;
+          border-radius: 50%;
+          width: 50px;
+          height: 50px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 10px;
+          color: #4f46e5;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+          transition: all 0.3s ease;
+          backdrop-filter: blur(10px);
+        `;
+
+          refreshBtn.addEventListener("click", manualRefreshStudentDetail);
+          refreshBtn.addEventListener("mouseenter", function () {
+            this.style.transform = "scale(1.1)";
+            this.style.boxShadow = "0 6px 20px rgba(79, 70, 229, 0.4)";
+          });
+          refreshBtn.addEventListener("mouseleave", function () {
+            this.style.transform = "scale(1)";
+            this.style.boxShadow = "0 4px 12px rgba(0,0,0,0.2)";
+          });
+
+          document.body.appendChild(refreshBtn);
+        }
+      }
+
+      // Show alert function for student detail page
+      function showAlert(message, type = "success") {
+        const alertDiv = document.createElement("div");
+        alertDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 10000;
+        padding: 15px 20px;
+        border-radius: 8px;
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        max-width: 300px;
+      `;
+
+        if (type === "success") {
+          alertDiv.style.background =
+            "linear-gradient(135deg, #22c55e, #16a34a)";
+        } else {
+          alertDiv.style.background =
+            "linear-gradient(135deg, #ef4444, #dc2626)";
+        }
+
+        alertDiv.textContent = message;
+        document.body.appendChild(alertDiv);
+
+        setTimeout(() => {
+          alertDiv.remove();
+        }, 3000);
+      }
+
+      // Initialize page
+      document.addEventListener("DOMContentLoaded", () => {
+        // Load students from localStorage
+        loadStudentsFromStorage();
+
+        const studentName = getStudentNameFromURL();
+
+        if (!studentName) {
+          displayError(
+            "Nama siswa tidak ditemukan dalam URL. Silakan kembali ke halaman pengumuman dan masukkan nama Anda."
+          );
+          return;
+        }
+
+        const student = findStudentByName(decodeURIComponent(studentName));
+
+        if (!student) {
+          displayError(
+            `Data siswa dengan nama "${decodeURIComponent(
+              studentName
+            )}" tidak ditemukan. Pastikan nama yang dimasukkan sudah benar.`
+          );
+          return;
+        }
+
+        // Check student status
+        if (student.status === "TIDAK LULUS") {
+          document.title = `Hasil Seleksi - ${student.nama}`;
+          displayStudentDetails(student);
+          // Do not add refresh button for failed students
+        } else {
+          document.title = `Selamat LULUS - ${student.nama}`;
+          displayStudentDetails(student);
+          addStudentDetailRefreshButton();
+        }
+      });
+
+      // Page functionality
+
+
+      // Initialize button state
+      updateMusicButton();
+
+      // Page functionality
+
+    </script>
+  </body>
+</html>
